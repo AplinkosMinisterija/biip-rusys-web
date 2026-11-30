@@ -9,6 +9,7 @@ import { useSpeciesTree } from '../hooks/useSpeciesTree';
 import { Container } from '../styles';
 import { SpeciesTaxonomiesProps } from '../types';
 import { SpeciesTypeContainer } from './SpeciesTypeContainer';
+import styled from 'styled-components';
 
 const SpeciesTaxonomiesContainer = ({
   onChange,
@@ -42,7 +43,7 @@ const SpeciesTaxonomiesContainer = ({
             />
           )}
           {!isEqual(values.type, RequestTypes.CHECK) && (
-            <MapField
+            <RequestMapField
               allow="geolocation *"
               mapHost={mapsHost}
               value={values?.geom}
@@ -51,7 +52,6 @@ const SpeciesTaxonomiesContainer = ({
               onChange={(data) => {
                 onChange('geom', data);
               }}
-              height={'400px'}
               accessibilityDescription="Interaktyvus žemėlapis objektų žymėjimui. Žemėlapis nėra visiškai prieinamas naudotojams su regėjimo negalia."
               accessibilityContact="Dėl žemėlapio duomenų prieinamumo, kreipkitės: sris@vstt.lt"
             />
@@ -63,3 +63,9 @@ const SpeciesTaxonomiesContainer = ({
 };
 
 export default SpeciesTaxonomiesContainer;
+
+const RequestMapField = styled(MapField)`
+  && {
+    height: 600px;
+  }
+`;
