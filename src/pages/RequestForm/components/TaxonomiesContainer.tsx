@@ -66,6 +66,6 @@ export default SpeciesTaxonomiesContainer;
 
 const RequestMapField = styled(MapField)`
   && {
-    height: 600px;
+    height: 650px;
   }
 `;
