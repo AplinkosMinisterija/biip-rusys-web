@@ -258,6 +258,7 @@ export interface Request {
   generatedFileShp?: string;
   generatedFileGdb?: string;
   generatedFileGpkg?: string;
+  failedDocuments?: RequestDocumentType[];
   files: FileProps[];
   respondedAt: Date;
   type: RequestTypes;

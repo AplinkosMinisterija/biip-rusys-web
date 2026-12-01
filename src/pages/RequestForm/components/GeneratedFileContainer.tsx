@@ -22,23 +22,32 @@ export const GeneratedFileComponent = ({
     <FileContainer role="status" aria-live="polite">
       {requestGeneratedDocuments
         .filter(({ type }) => documentTypes.includes(type))
-        .map(({ type, field, extension, downloadSuffix, downloadLabel, generatingLabel }) => {
+        .map((document) => {
+          const { type, field, extension, downloadSuffix, downloadLabel } = document;
           const url = getDownloadUrl(request?.[field], fileName, extension, downloadSuffix);
 
-          return url ? (
-            <InnerContainer key={type}>
-              <FileDownloadContainer
-                url={url}
-                downloadButtonTitle={downloadLabel}
-                fileName={fileName}
-              />
-            </InnerContainer>
-          ) : (
+          if (url) {
+            return (
+              <InnerContainer key={type}>
+                <FileDownloadContainer
+                  url={url}
+                  downloadButtonTitle={downloadLabel}
+                  fileName={fileName}
+                />
+              </InnerContainer>
+            );
+          }
+
+          if (request?.failedDocuments?.includes(type)) {
+            return <Container key={type}>{document.failedLabel}</Container>;
+          }
+
+          return (
             <Container key={type}>
               <span aria-hidden="true">
                 <Loader size={30} />
               </span>{' '}
-              {generatingLabel}
+              {document.generatingLabel}
             </Container>
           );
         })}

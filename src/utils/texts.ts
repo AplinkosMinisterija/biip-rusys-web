@@ -323,6 +323,11 @@ export const inputLabels = {
   shpGenerating: 'Shapefile išrašas kuriamas',
   gdbGenerating: 'Geodatabase išrašas kuriamas',
   gpkgGenerating: 'GeoPackage išrašas kuriamas',
+  pdfFailed: 'PDF išrašo sugeneruoti nepavyko, jis bus sugeneruotas iš naujo',
+  geojsonFailed: 'GeoJSON išrašo sugeneruoti nepavyko, jis bus sugeneruotas iš naujo',
+  shpFailed: 'Shapefile išrašo sugeneruoti nepavyko, jis bus sugeneruotas iš naujo',
+  gdbFailed: 'Geodatabase išrašo sugeneruoti nepavyko, jis bus sugeneruotas iš naujo',
+  gpkgFailed: 'GeoPackage išrašo sugeneruoti nepavyko, jis bus sugeneruotas iš naujo',
   method: 'Metodas',
   abundance: 'Gausumas',
   respondentsNumber: 'Respondentų skaičius',
@@ -691,6 +696,7 @@ export interface RequestGeneratedDocument {
   downloadSuffix?: string;
   downloadLabel: string;
   generatingLabel: string;
+  failedLabel: string;
 }
 
 export const requestGeneratedDocuments: RequestGeneratedDocument[] = [
@@ -700,6 +706,7 @@ export const requestGeneratedDocuments: RequestGeneratedDocument[] = [
     extension: 'pdf',
     downloadLabel: buttonsTitles.downloadPDF,
     generatingLabel: inputLabels.pdfGenerating,
+    failedLabel: inputLabels.pdfFailed,
   },
   {
     type: RequestDocumentType.GEOJSON,
@@ -707,6 +714,7 @@ export const requestGeneratedDocuments: RequestGeneratedDocument[] = [
     extension: 'geojson',
     downloadLabel: buttonsTitles.downloadGeoJson,
     generatingLabel: inputLabels.geojsonGenerating,
+    failedLabel: inputLabels.geojsonFailed,
   },
   {
     type: RequestDocumentType.SHP,
@@ -715,6 +723,7 @@ export const requestGeneratedDocuments: RequestGeneratedDocument[] = [
     downloadSuffix: 'shapefile',
     downloadLabel: buttonsTitles.downloadShp,
     generatingLabel: inputLabels.shpGenerating,
+    failedLabel: inputLabels.shpFailed,
   },
   {
     type: RequestDocumentType.GDB,
@@ -723,6 +732,7 @@ export const requestGeneratedDocuments: RequestGeneratedDocument[] = [
     downloadSuffix: 'geodatabase',
     downloadLabel: buttonsTitles.downloadGdb,
     generatingLabel: inputLabels.gdbGenerating,
+    failedLabel: inputLabels.gdbFailed,
   },
   {
     type: RequestDocumentType.GPKG,
@@ -730,6 +740,7 @@ export const requestGeneratedDocuments: RequestGeneratedDocument[] = [
     extension: 'gpkg',
     downloadLabel: buttonsTitles.downloadGpkg,
     generatingLabel: inputLabels.gpkgGenerating,
+    failedLabel: inputLabels.gpkgFailed,
   },
 ];
 

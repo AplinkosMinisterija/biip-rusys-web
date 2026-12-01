@@ -125,6 +125,7 @@ export const useData = () => {
     generatedFileShp: request?.generatedFileShp || '',
     generatedFileGdb: request?.generatedFileGdb || '',
     generatedFileGpkg: request?.generatedFileGpkg || '',
+    failedDocuments: request?.failedDocuments ?? [],
     taxonomies: request?.taxonomies || [],
     description: request?.data?.description || '',
     isCorrectFormInformation: disabled,

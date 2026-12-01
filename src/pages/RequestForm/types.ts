@@ -16,6 +16,7 @@ export interface RequestFormProps {
   generatedFileShp?: string;
   generatedFileGdb?: string;
   generatedFileGpkg?: string;
+  failedDocuments: RequestDocumentType[];
   description?: string;
   isCorrectFormInformation?: boolean;
   status?: StatusTypes;
