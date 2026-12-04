@@ -86,6 +86,8 @@ export const useMapToken = () => {
     },
     enabled: !mapToken,
     retry: false,
+    // A refetch unmounts the map iframe, and a user without approved requests never gets a token to stop it.
+    refetchOnWindowFocus: false,
   });
 
   const invalidateMapToken = useCallback(async () => {
